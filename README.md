@@ -74,6 +74,6 @@ Angka 2020 berasal dari hasil SP2020 pada September 2020. Angka 2021–2024 meru
 
 ## Metodologi benchmark
 
-Waktu eksekusi diukur menggunakan modul timeit. Aplikasi menggunakan tiga pengulangan, median, dan jumlah pemanggilan per batch yang disesuaikan berdasarkan pengukuran awal. Hasil benchmark dipengaruhi perangkat keras, versi Python, dan beban sistem; gunakan analisis teoretis dan empiris secara bersamaan.
+Waktu eksekusi diukur menggunakan modul timeit. Untuk pemanggilan yang cepat, aplikasi menggunakan tiga pengulangan, median, dan jumlah pemanggilan per batch yang disesuaikan berdasarkan pengukuran awal. Untuk rekursif yang lambat (setidaknya 0,05 detik per panggilan), aplikasi menggunakan satu pemanggilan hasil pengukuran awal agar pengujian tetap responsif. Hasil benchmark dipengaruhi perangkat keras, versi Python, dan beban sistem; gunakan analisis teoretis dan empiris secara bersamaan.
 
 Analisis kompleksitas menggunakan model dasar yang menganggap operasi aritmetika bilangan bulat sebagai operasi konstan. Implementasi Python memakai integer presisi arbitrer sehingga biaya aritmetika riil dapat meningkat ketika ukuran bilangan bertambah.
