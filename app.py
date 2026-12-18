@@ -30,6 +30,9 @@ def measure_seconds(function, n: int, repeats: int = 3) -> float:
     """Median waktu per pemanggilan; batch adaptif untuk mengurangi noise timer."""
     call = lambda: function(n)
     pilot = timeit.timeit(call, number=1)
+    # For slow recursive inputs, reuse the pilot measurement to keep the UI responsive.
+    if pilot >= 0.05:
+        return pilot
     calls = max(1, min(50_000, int(0.02 / max(pilot, 1e-12))))
     samples = timeit.repeat(call, repeat=repeats, number=calls)
     return statistics.median(samples) / calls
@@ -200,8 +203,9 @@ with tab_benchmark:
             use_container_width=True,
         )
         st.caption(
-            "Waktu diukur dengan timeit: median tiga pengulangan dan jumlah panggilan per batch "
-            "yang disesuaikan. Hasil dapat berbeda menurut perangkat dan beban sistem."
+            "Pemanggilan cepat diukur dengan median tiga pengulangan dan batch adaptif. Untuk "
+            "rekursif yang lambat (>= 0,05 detik), satu pemanggilan dipakai agar benchmark tetap "
+            "responsif. Hasil dapat berbeda menurut perangkat dan beban sistem."
         )
 
 with tab_population:
